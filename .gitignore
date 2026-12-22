@@ -1,0 +1,18 @@
+# Local backups (preserved on disk, excluded from public repo)
+backup_original/
+backup_phase1/
+backup_phase2/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.p12
+*.key
+firebase-key.json
+credentials*.json
+
+# Vercel & OS artifacts
+.vercel/
+.DS_Store
+Thumbs.db

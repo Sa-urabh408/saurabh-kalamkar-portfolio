@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111310">
+  <meta name="description" content="Saurabh Kalamkar — Aspiring Full Stack Developer and 2nd-year B.Tech IT student seeking Full Stack Developer Intern opportunities.">
+  <title>Saurabh Kalamkar — Full Stack Developer Intern Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111310' stroke='%234b5840' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='%23edf0e9'%3ESK%3Ctspan fill='%23c6f36a'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-cursor" id="cursor-glow"></div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-top">
+        <a class="brand" href="#home">
+          <span class="brand-mark" aria-hidden="true">SK<span>.</span></span>
+          <span class="brand-copy">
+            <strong>saurabh.k</strong>
+            <small>developer workspace</small>
+          </span>
+        </a>
+        <button class="sidebar-close" id="menu-close" type="button" aria-label="Close navigation">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <p class="side-label" id="workspace-nav-label">WORKSPACE</p>
+      <nav aria-labelledby="workspace-nav-label">
+        <a class="nav-link active" href="#home" aria-current="location">
+          <span class="nav-icon" aria-hidden="true">⌂</span>
+          <span>Overview</span>
+          <small>00</small>
+        </a>
+        <a class="nav-link" href="#about">
+          <span class="nav-icon" aria-hidden="true">◎</span>
+          <span>About me</span>
+          <small>01</small>
+        </a>
+        <a class="nav-link" href="#projects">
+          <span class="nav-icon" aria-hidden="true">▤</span>
+          <span>Projects</span>
+          <small>02</small>
+        </a>
+        <a class="nav-link" href="#skills">
+          <span class="nav-icon" aria-hidden="true">⌘</span>
+          <span>Toolkit</span>
+          <small>03</small>
+        </a>
+        <a class="nav-link" href="#internships">
+          <span class="nav-icon" aria-hidden="true">◈</span>
+          <span>Internships</span>
+          <small>04</small>
+        </a>
+        <a class="nav-link" href="#journey">
+          <span class="nav-icon" aria-hidden="true">↗</span>
+          <span>Education</span>
+          <small>05</small>
+        </a>
+        <a class="nav-link" href="#contact">
+          <span class="nav-icon" aria-hidden="true">✳</span>
+          <span>Contact</span>
+          <small>06</small>
+        </a>
+      </nav>
+
+      <div class="side-bottom">
+        <div class="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-copy">
+            <b>Open for Internships</b>
+            <small>Full Stack Developer Intern</small>
+          </span>
+        </div>
+
+        <div class="social">
+          <a href="https://github.com/Sa-urabh408" target="_blank" rel="noopener noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+            <span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+          <a href="https://www.linkedin.com/in/saurabh-kalamkar-03b635409/" target="_blank" rel="noopener noreferrer">
+            LinkedIn <span aria-hidden="true">↗</span>
+            <span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+          <a href="mailto:saurabhkalamkar07@gmail.com">
+            Email <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <small class="copyright">© <span class="year"></span> SAURABH KALAMKAR</small>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <main id="main-content">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="crumb">
+            <span class="crumb-root">workspace</span>
+            <span class="crumb-sep" aria-hidden="true">/</span>
+            <b id="crumb">overview</b>
+          </div>
+          <div class="topbar-right">
+            <span id="clock" title="Current time in Nagpur, India (IST)">IST</span>
+            <a class="topbar-cta" href="#contact">
+              Contact Me <span aria-hidden="true">↗</span>
+            </a>
+            <button id="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+              <span aria-hidden="true">☰</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero section" id="home">
+        <div class="section-inner hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              FULL STACK DEVELOPER INTERN
+            </p>
+            <h1>I build web apps<br>from <em>UI to backend.</em></h1>
+            <p class="intro">Aspiring Full Stack Developer and 2nd-year B.Tech IT student seeking Full Stack Developer Intern opportunities. I build practical web and Android applications using frontend, backend, and database technologies.</p>
+            <div class="actions">
+              <a class="btn primary" href="#projects">
+                View Projects <span class="btn-arrow" aria-hidden="true">↘</span>
+              </a>
+              <a class="btn outline" href="assets/Saurabh_Kalamkar_Resume.pdf" download="Saurabh_Kalamkar_Resume.pdf">
+                Download Resume <span class="btn-arrow" aria-hidden="true">↓</span>
+              </a>
+              <a class="quiet" href="#contact">
+                Contact Me <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <p class="meta">
+              <span class="meta-dot" aria-hidden="true"></span>
+              <span>Based in Nagpur, India</span>
+              <span class="meta-sep" aria-hidden="true">/</span>
+              <span>B.Tech IT (2nd Year) · KITS, Ramtek</span>
+            </p>
+          </div>
+
+          <div class="terminal" role="region" aria-label="Developer profile code snippet">
+            <div class="terminal-head">
+              <span class="terminal-dots" aria-hidden="true">● ● ●</span>
+              <span class="terminal-title">~/saurabh/intro.js</span>
+              <span class="terminal-indicator" aria-hidden="true">●</span>
+            </div>
+            <div class="terminal-code">
+              <div class="code-line"><span class="ln" aria-hidden="true">01</span><span class="tok-kw">const</span> developer = {</div>
+              <div class="code-line indent"><span class="ln" aria-hidden="true">02</span><span class="tok-key">name:</span> <span class="tok-str">'Saurabh Kalamkar'</span>,</div>
+              <div class="code-line indent"><span class="ln" aria-hidden="true">03</span><span class="tok-key">role:</span> <span class="tok-str">'Aspiring Full Stack Dev'</span>,</div>
+              <div class="code-line indent"><span class="ln" aria-hidden="true">04</span><span class="tok-key">seeking:</span> <span class="tok-str">'Full Stack Dev Intern'</span>,</div>
+              <div class="code-line indent"><span class="ln" aria-hidden="true">05</span><span class="tok-key">focus:</span> <span class="tok-str">'Frontend · Backend · DB'</span></div>
+              <div class="code-line"><span class="ln" aria-hidden="true">06</span>};</div>
+              <div class="code-line code-spacer" aria-hidden="true">&nbsp;</div>
+              <div class="code-line"><span class="ln" aria-hidden="true">07</span><span class="tok-kw">while</span> (building) {</div>
+              <div class="code-line indent"><span class="ln" aria-hidden="true">08</span>design(); code(); ship();<span class="cursor" aria-hidden="true"></span></div>
+              <div class="code-line"><span class="ln" aria-hidden="true">09</span>}</div>
+              <div class="terminal-output">
+                <span class="out-status"><span aria-hidden="true">➜</span> Open to internships</span>
+                <span class="out-note">Nagpur, India · IST</span>
+              </div>
+            </div>
+            <div class="terminal-foot">
+              <span>UTF-8</span>
+              <span>JavaScript</span>
+              <span>Ln 08, Col 28</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ticker" aria-label="Focus areas">
+        <span>FRONTEND &amp; UI</span>
+        <span class="ticker-star" aria-hidden="true">✳</span>
+        <span>BACKEND &amp; APIs</span>
+        <span class="ticker-star" aria-hidden="true">✳</span>
+        <span>DATABASES &amp; MOBILE</span>
+      </div>
+
+      <section class="section" id="about">
+        <div class="section-inner">
+          <div class="heading">
+            <div>
+              <p class="section-kicker">01 / INTRODUCTION</p>
+              <h2>A bit about <em>me.</em></h2>
+            </div>
+            <span class="heading-note">BUILDING PRACTICAL SOFTWARE</span>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-copy">
+              <h3>I turn coursework and real-world workflows into <em>working web and mobile applications.</em></h3>
+              <p>After completing my Diploma in Computer Engineering with 85.06%, I am now pursuing a B.Tech in Information Technology (2nd Year) at KITS, Ramtek. My projects span responsive web interfaces, Python/Flask APIs, Android apps, and Firebase-backed databases.</p>
+            </div>
+
+            <div class="facts">
+              <div class="fact-row">
+                <span class="fact-label">01 — DEGREE</span>
+                <b>B.Tech · Information Technology</b>
+                <span class="fact-sub">2nd Year · KITS, Ramtek</span>
+              </div>
+              <div class="fact-row">
+                <span class="fact-label">02 — DIPLOMA</span>
+                <b>Computer Technology</b>
+                <span class="fact-sub">Dharampeth Polytechnic, Nagpur · 85.06% (2026)</span>
+              </div>
+              <div class="fact-row">
+                <span class="fact-label">03 — TARGET ROLE</span>
+                <b>Full Stack Developer Intern</b>
+                <span class="fact-sub">Frontend · Backend · Databases</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section projects" id="projects">
+        <div class="section-inner">
+          <div class="heading">
+            <div>
+              <p class="section-kicker">02 / SELECTED WORK</p>
+              <h2>Projects I’ve <em>built.</em></h2>
+            </div>
+            <span class="heading-note">4 VERIFIED REPOSITORIES</span>
+          </div>
+          <p class="section-intro">Four projects verified directly against my public GitHub repositories, covering full-stack web development, Android engineering, cloud databases, and AI integration.</p>
+
+          <div class="project-grid">
+            <article class="project">
+              <div class="art art-screens ngo">
+                <span class="art-meta"><span>PROJECT / 001</span><span>ANDROID · NGO</span></span>
+                <div class="phone-pair">
+                  <img src="assets/screenshots/ngo-home.jpeg" alt="Unity Care Foundation NGO app home screen showing navigation cards for donations, gallery, volunteers, and events" loading="lazy">
+                  <img src="assets/screenshots/ngo-donation.jpeg" alt="Unity Care Foundation NGO app donation screen with preset rupee amount buttons and slider" loading="lazy">
+                </div>
+              </div>
+              <div class="project-copy">
+                <span class="project-kicker">01 — UNITY CARE FOUNDATION</span>
+                <h3>NGO Management Application</h3>
+                <p>Android app with Firebase email/password login, donations via a local Razorpay simulator, donation history, volunteer signups, events, and an admin panel with a real-time donation ledger, gallery uploads, and messages.</p>
+                <ul class="tech-list" aria-label="Technologies used in NGO Management Application">
+                  <li>Java</li>
+                  <li>Android XML</li>
+                  <li>Firebase Auth</li>
+                  <li>Realtime DB</li>
+                  <li>Razorpay SDK</li>
+                </ul>
+                <div class="project-foot">
+                  <span class="project-status">ANDROID APP · v1.0.0</span>
+                  <div class="project-links">
+                    <a href="https://github.com/Sa-urabh408/NGO-APP/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">
+                      APK <span aria-hidden="true">↗</span>
+                      <span class="visually-hidden"> — download NGO Management Application v1.0.0 release (opens in a new tab)</span>
+                    </a>
+                    <a href="https://github.com/Sa-urabh408/NGO-APP" target="_blank" rel="noopener noreferrer">
+                      GitHub <span aria-hidden="true">↗</span>
+                      <span class="visually-hidden"> — NGO Management Application repository (opens in a new tab)</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="art art-screens expense">
+                <span class="art-meta"><span>PROJECT / 002</span><span>ANDROID · FINANCE</span></span>
+                <div class="phone-pair">
+                  <img src="assets/screenshots/expense-dashboard.jpeg" alt="Smart Expense Tracker dashboard showing balance, financial health score, monthly summary, subscriptions, and recent transactions" loading="lazy">
+                  <img src="assets/screenshots/expense-group.jpeg" alt="Smart Expense Tracker My Groups screen for splitting bills, tracking debts, and settling up" loading="lazy">
+                </div>
+              </div>
+              <div class="project-copy">
+                <span class="project-kicker">02 — MVVM FINANCE APP</span>
+                <h3>Smart Expense Tracker</h3>
+                <p>Personal and group expense app supporting budgets, bill splitting, simplified debt settlements, subscriptions, weekly WorkManager reports, Room offline caching, Firestore sync, ML Kit receipt OCR, and PDF export.</p>
+                <ul class="tech-list" aria-label="Technologies used in Smart Expense Tracker">
+                  <li>Java</li>
+                  <li>Room DB</li>
+                  <li>Firestore</li>
+                  <li>WorkManager</li>
+                  <li>MPAndroidChart</li>
+                  <li>ML Kit OCR</li>
+                </ul>
+                <div class="project-foot">
+                  <span class="project-status">ANDROID APP · v1.0.0</span>
+                  <div class="project-links">
+                    <a href="https://github.com/Sa-urabh408/Smart-Expense-Tracker-APP/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">
+                      APK <span aria-hidden="true">↗</span>
+                      <span class="visually-hidden"> — download Smart Expense Tracker v1.0.0 release (opens in a new tab)</span>
+                    </a>
+                    <a href="https://github.com/Sa-urabh408/Smart-Expense-Tracker-APP" target="_blank" rel="noopener noreferrer">
+                      GitHub <span aria-hidden="true">↗</span>
+                      <span class="visually-hidden"> — Smart Expense Tracker repository (opens in a new tab)</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="art art-screens school">
+                <span class="art-meta"><span>PROJECT / 003</span><span>ANDROID · EDUCATION</span></span>
+                <div class="phone-pair">
+                  <img src="assets/screenshots/smartconnect-roles.png" alt="SmartConnect role selection screen showing Student, Admin, Teacher, and Parents login cards" loading="lazy">
+                  <img src="assets/screenshots/smartconnect-login.png" alt="SmartConnect Admin Login screen with email, password, and forgot password controls" loading="lazy">
+                </div>
+              </div>
+              <div class="project-copy">
+                <span class="project-kicker">03 — SMARTCONNECT</span>
+                <h3>School Management System</h3>
+                <p>Role-based Android ecosystem connecting admins, principals, teachers, students, and parents with isolated dashboards, attendance, homework, chat, fee tracking, campus store, Firebase sync, and JavaMail SMTP OTP onboarding.</p>
+                <ul class="tech-list" aria-label="Technologies used in School Management System">
+                  <li>Java</li>
+                  <li>Firebase Auth</li>
+                  <li>Realtime DB</li>
+                  <li>Firebase Storage</li>
+                  <li>JavaMail SMTP</li>
+                  <li>Glide</li>
+                </ul>
+                <div class="project-foot">
+                  <span class="project-status">ANDROID APP · v1.0.0</span>
+                  <div class="project-links">
+                    <a href="https://github.com/Sa-urabh408/SmartConnect/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">
+                      APK <span aria-hidden="true">↗</span>
+                      <span class="visually-hidden"> — download SmartConnect v1.0.0 release (opens in a new tab)</span>
+                    </a>
+                    <a href="https://github.com/Sa-urabh408/SmartConnect" target="_blank" rel="noopener noreferrer">
+                      GitHub <span aria-hidden="true">↗</span>
+                      <span class="visually-hidden"> — SmartConnect repository (opens in a new tab)</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="art art-screens resume">
+                <span class="art-meta"><span>PROJECT / 004</span><span>WEB · FULL STACK + AI</span></span>
+                <div class="web-frame">
+                  <img src="assets/screenshots/resumeai-home.png" alt="ResumeAI Flask web app interface showing hero and Specimen Evaluation readiness score card at 86 out of 100" loading="lazy">
+                </div>
+              </div>
+              <div class="project-copy">
+                <span class="project-kicker">04 — RESUMEAI PLATFORM</span>
+                <h3>AI Resume Analyzer</h3>
+                <p>Full-stack Flask and vanilla JS platform using Google Gemini AI and Firebase Auth/Firestore to parse PDF/DOCX resumes, score ATS readiness, detect skill gaps, match job descriptions, build learning plans, and issue verifiable PDF certificates.</p>
+                <ul class="tech-list" aria-label="Technologies used in AI Resume Analyzer">
+                  <li>Python</li>
+                  <li>Flask</li>
+                  <li>JavaScript</li>
+                  <li>Gemini API</li>
+                  <li>Firestore</li>
+                  <li>ReportLab</li>
+                </ul>
+                <div class="project-foot">
+                  <span class="project-status">FULL-STACK WEB APP</span>
+                  <div class="project-links">
+                    <a href="https://github.com/Sa-urabh408/Resume-Builder-Analysis" target="_blank" rel="noopener noreferrer">
+                      GitHub <span aria-hidden="true">↗</span>
+                      <span class="visually-hidden"> — AI Resume Analyzer repository (opens in a new tab)</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="github-strip">
+            <div class="github-strip-info">
+              <span class="github-icon" aria-hidden="true">⌘</span>
+              <div>
+                <strong>Explore all repositories &amp; source code</strong>
+                <small>Visit my GitHub profile to inspect commits, READMEs, and releases.</small>
+              </div>
+            </div>
+            <a href="https://github.com/Sa-urabh408" target="_blank" rel="noopener noreferrer">
+              Visit GitHub <span aria-hidden="true">↗</span>
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="section-inner">
+          <div class="heading">
+            <div>
+              <p class="section-kicker">03 / TOOLKIT</p>
+              <h2>Skills &amp; <em>technologies.</em></h2>
+            </div>
+            <span class="heading-note">VERIFIED CORE SKILLS</span>
+          </div>
+          <p class="section-intro">Core languages, web technologies, databases, and domains I work with across coursework and personal projects.</p>
+
+          <div class="toolkit">
+            <div class="toolkit-row">
+              <span class="toolkit-num">01</span>
+              <b class="toolkit-name">PROGRAMMING LANGUAGES</b>
+              <span class="toolkit-sub">CORE</span>
+              <ul class="chip-list">
+                <li>Python</li>
+                <li>Java</li>
+                <li>C/C++</li>
+              </ul>
+            </div>
+            <div class="toolkit-row">
+              <span class="toolkit-num">02</span>
+              <b class="toolkit-name">FRONTEND DEVELOPMENT</b>
+              <span class="toolkit-sub">INTERFACE</span>
+              <ul class="chip-list">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Web Development</li>
+                <li>UI/UX</li>
+              </ul>
+            </div>
+            <div class="toolkit-row">
+              <span class="toolkit-num">03</span>
+              <b class="toolkit-name">BACKEND &amp; DATABASE</b>
+              <span class="toolkit-sub">DATA LAYER</span>
+              <ul class="chip-list">
+                <li>PHP</li>
+                <li>MySQL</li>
+                <li>Firebase</li>
+                <li>Database Management</li>
+              </ul>
+            </div>
+            <div class="toolkit-row">
+              <span class="toolkit-num">04</span>
+              <b class="toolkit-name">PLATFORMS &amp; TOOLS</b>
+              <span class="toolkit-sub">MOBILE</span>
+              <ul class="chip-list">
+                <li>Android Development</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section journey" id="internships">
+        <div class="section-inner">
+          <div class="heading">
+            <div>
+              <p class="section-kicker">04 / INTERNSHIPS</p>
+              <h2>Industry <em>experience.</em></h2>
+            </div>
+            <span class="heading-note">HANDS-ON TRAINING</span>
+          </div>
+
+          <div class="internship-grid">
+            <article class="internship-card">
+              <div class="internship-head">
+                <span class="internship-index">01 — INTERNSHIP</span>
+                <h3>Web Development Intern</h3>
+                <p class="internship-org">Unisoft Technologies</p>
+              </div>
+              <ul class="internship-points">
+                <li>Gained practical knowledge of web development using HTML, CSS, JavaScript, and PHP.</li>
+                <li>Learned website design, front-end development, and database integration.</li>
+                <li>Worked on web development concepts and practical implementation.</li>
+              </ul>
+              <ul class="tech-list" aria-label="Technologies from Unisoft Technologies internship">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>PHP</li>
+              </ul>
+            </article>
+
+            <article class="internship-card">
+              <div class="internship-head">
+                <span class="internship-index">02 — INTERNSHIP</span>
+                <h3>Android Development Intern</h3>
+                <p class="internship-org">UEF EdTech Pvt. Ltd. (Ur Engineering Friend)</p>
+              </div>
+              <ul class="internship-points">
+                <li>Gained knowledge of Android application development using Java and XML.</li>
+                <li>Learned Android UI design and Firebase integration.</li>
+                <li>Explored mobile application development and database management.</li>
+              </ul>
+              <ul class="tech-list" aria-label="Technologies from UEF EdTech internship">
+                <li>Java</li>
+                <li>Android XML</li>
+                <li>Firebase</li>
+                <li>Database Management</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="journey">
+        <div class="section-inner">
+          <div class="heading">
+            <div>
+              <p class="section-kicker">05 / EDUCATION &amp; CERTIFICATIONS</p>
+              <h2>Academic <em>background.</em></h2>
+            </div>
+            <span class="heading-note">VERIFIED CREDENTIALS</span>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-time">2ND YEAR</span>
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <article>
+                <span class="timeline-status">CURRENTLY PURSUING</span>
+                <h3>Bachelor of Technology (B.Tech) — Information Technology</h3>
+                <p>Kavikulguru Institute of Technology and Science (KITS), Ramtek · Rashtrasant Tukadoji Maharaj Nagpur University (RTMNU).</p>
+              </article>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-time">2026</span>
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <article>
+                <span class="timeline-status">AGGREGATE · 85.06%</span>
+                <h3>Diploma — Computer Technology</h3>
+                <p>Dharampeth Polytechnic, Nagpur · Maharashtra State Board of Technical Education (MSBTE).</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="cert-block">
+            <h3 class="cert-heading">Certifications</h3>
+            <ul class="cert-grid">
+              <li class="cert-card">
+                <span class="cert-num">01</span>
+                <b>Web Development</b>
+              </li>
+              <li class="cert-card">
+                <span class="cert-num">02</span>
+                <b>Android Development</b>
+              </li>
+              <li class="cert-card">
+                <span class="cert-num">03</span>
+                <b>MS-CIT</b>
+              </li>
+              <li class="cert-card">
+                <span class="cert-num">04</span>
+                <b>C/C++ Programming</b>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div class="section-inner contact-inner">
+          <p class="section-kicker">06 / CONTACT</p>
+          <p class="open-status">
+            <span class="open-dot" aria-hidden="true"></span>
+            OPEN TO FULL STACK DEVELOPER INTERN OPPORTUNITIES
+          </p>
+          <h2>Let’s build<br><em>something useful.</em></h2>
+          <p class="contact-copy">Looking for a motivated Full Stack Developer Intern? Feel free to reach out by email or connect on LinkedIn and GitHub.</p>
+          <p class="contact-email">
+            <a href="mailto:saurabhkalamkar07@gmail.com">saurabhkalamkar07@gmail.com</a>
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="mailto:saurabhkalamkar07@gmail.com">
+              Contact Me <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="btn outline" href="https://www.linkedin.com/in/saurabh-kalamkar-03b635409/" target="_blank" rel="noopener noreferrer">
+              LinkedIn <span aria-hidden="true">↗</span>
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+            <a class="btn outline" href="https://github.com/Sa-urabh408" target="_blank" rel="noopener noreferrer">
+              GitHub <span aria-hidden="true">↗</span>
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="section-inner footer-inner">
+          <span>© <span class="year"></span> SAURABH KALAMKAR</span>
+          <span><a href="mailto:saurabhkalamkar07@gmail.com">saurabhkalamkar07@gmail.com</a></span>
+          <a href="#home">BACK TO TOP <span aria-hidden="true">↑</span></a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
