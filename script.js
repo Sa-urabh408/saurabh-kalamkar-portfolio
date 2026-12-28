@@ -150,7 +150,7 @@
     });
 
     if (crumbEl) {
-      const labels = { home: 'overview', journey: 'education' };
+      const labels = { home: 'overview', certificates: 'certificates', journey: 'education' };
       crumbEl.textContent = labels[id] || id;
     }
   }
@@ -240,5 +240,257 @@
     document.addEventListener('pointerleave', () => {
       cursorGlow.classList.remove('active');
     });
+  }
+
+  // 6. Code editor typing animation (respects reduced motion, Pause/Play & tab visibility)
+  const heroTerminal = document.getElementById('hero-terminal');
+  const terminalLive = document.getElementById('terminal-live');
+  const terminalPos = document.getElementById('terminal-cursor-pos');
+  const terminalToggle = document.getElementById('terminal-toggle');
+
+  if (heroTerminal && terminalLive && terminalToggle) {
+    const codeLines = [
+      { num: '01', indent: false, tokens: [['tok-kw', 'const'], ['', ' developer = {']] },
+      { num: '02', indent: true, tokens: [['tok-key', 'name:'], ['', ' '], ['tok-str', "'Saurabh Kalamkar'"], ['', ',']] },
+      { num: '03', indent: true, tokens: [['tok-key', 'role:'], ['', ' '], ['tok-str', "'Aspiring Full Stack Dev'"], ['', ',']] },
+      { num: '04', indent: true, tokens: [['tok-key', 'seeking:'], ['', ' '], ['tok-str', "'Full Stack Dev Intern'"], ['', ',']] },
+      { num: '05', indent: true, tokens: [['tok-key', 'focus:'], ['', ' '], ['tok-str', "'Frontend · Backend · DB'"]] },
+      { num: '06', indent: false, tokens: [['', '};']] },
+      { num: '', indent: false, spacer: true, tokens: [] },
+      { num: '07', indent: false, tokens: [['tok-kw', 'while'], ['', ' (building) {']] },
+      { num: '08', indent: true, tokens: [['', 'design(); code(); ship();']] },
+      { num: '09', indent: false, tokens: [['', '}']] }
+    ];
+
+    const activeCursor = document.createElement('span');
+    activeCursor.className = 'cursor';
+    activeCursor.setAttribute('aria-hidden', 'true');
+
+    let timerId = null;
+    let isPaused = false;
+    let isRunning = false;
+    let lineIdx = 0;
+    let tokenIdx = 0;
+    let charIdx = 0;
+    let lineEl = null;
+    let spanEl = null;
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function updateStatus(lineNum, col) {
+      if (terminalPos && lineNum) {
+        terminalPos.textContent = `Ln ${lineNum}, Col ${pad2(col)}`;
+      }
+    }
+
+    function resetLiveCode() {
+      terminalLive.textContent = '';
+      heroTerminal.classList.remove('output-visible');
+      lineIdx = 0;
+      tokenIdx = 0;
+      charIdx = 0;
+      lineEl = null;
+      spanEl = null;
+    }
+
+    function clearTimer() {
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+        timerId = null;
+      }
+    }
+
+    function scheduleNext(delay) {
+      clearTimer();
+      if (!isRunning || isPaused || document.hidden) return;
+      timerId = window.setTimeout(stepTyping, delay);
+    }
+
+    function stepTyping() {
+      if (!isRunning || isPaused || document.hidden) return;
+
+      if (lineIdx >= codeLines.length) {
+        heroTerminal.classList.add('output-visible');
+        updateStatus('09', 2);
+        // Pause comfortably so readers can inspect the completed snippet before looping
+        scheduleNext(4800);
+        lineIdx = -1;
+        return;
+      }
+
+      if (lineIdx === -1) {
+        resetLiveCode();
+        scheduleNext(380);
+        return;
+      }
+
+      const lineDef = codeLines[lineIdx];
+
+      if (lineDef.spacer) {
+        const spacer = document.createElement('div');
+        spacer.className = 'code-line code-spacer';
+        spacer.setAttribute('aria-hidden', 'true');
+        spacer.innerHTML = '&nbsp;';
+        terminalLive.appendChild(spacer);
+        lineIdx += 1;
+        scheduleNext(120);
+        return;
+      }
+
+      if (!lineEl) {
+        lineEl = document.createElement('div');
+        lineEl.className = lineDef.indent ? 'code-line indent' : 'code-line';
+        const ln = document.createElement('span');
+        ln.className = 'ln';
+        ln.setAttribute('aria-hidden', 'true');
+        ln.textContent = lineDef.num;
+        lineEl.appendChild(ln);
+        lineEl.appendChild(activeCursor);
+        terminalLive.appendChild(lineEl);
+        tokenIdx = 0;
+        charIdx = 0;
+        spanEl = null;
+      }
+
+      const token = lineDef.tokens[tokenIdx];
+      if (!token) {
+        lineIdx += 1;
+        lineEl = null;
+        spanEl = null;
+        scheduleNext(150);
+        return;
+      }
+
+      const [cls, text] = token;
+      if (!spanEl) {
+        spanEl = document.createElement('span');
+        if (cls) spanEl.className = cls;
+        lineEl.insertBefore(spanEl, activeCursor);
+      }
+
+      charIdx += 1;
+      spanEl.textContent = text.slice(0, charIdx);
+
+      const totalCol = lineDef.tokens
+        .slice(0, tokenIdx)
+        .reduce((acc, [, t]) => acc + t.length, 0) + charIdx + 1;
+      updateStatus(lineDef.num, totalCol);
+
+      const lastChar = text[charIdx - 1];
+      if (charIdx >= text.length) {
+        tokenIdx += 1;
+        charIdx = 0;
+        spanEl = null;
+      }
+
+      let delay = 28 + Math.random() * 20;
+      if (lastChar === ';' || lastChar === ',') delay = 90;
+      else if (lastChar === '{' || lastChar === '}') delay = 110;
+      scheduleNext(delay);
+    }
+
+    function startTyping() {
+      isRunning = true;
+      isPaused = false;
+      heroTerminal.classList.add('is-typing');
+      terminalToggle.hidden = false;
+      terminalToggle.textContent = 'Pause';
+      terminalToggle.setAttribute('aria-label', 'Pause code typing animation');
+      resetLiveCode();
+      scheduleNext(650);
+    }
+
+    function stopTyping() {
+      isRunning = false;
+      clearTimer();
+      heroTerminal.classList.remove('is-typing', 'output-visible');
+      terminalToggle.hidden = true;
+      if (terminalPos) terminalPos.textContent = 'Ln 08, Col 28';
+    }
+
+    terminalToggle.addEventListener('click', () => {
+      if (!isRunning) return;
+      isPaused = !isPaused;
+      if (isPaused) {
+        clearTimer();
+        // Show complete static snippet while paused so it's readable anytime
+        heroTerminal.classList.remove('is-typing', 'output-visible');
+        terminalToggle.textContent = 'Play';
+        terminalToggle.setAttribute('aria-label', 'Play code typing animation');
+      } else {
+        heroTerminal.classList.add('is-typing');
+        terminalToggle.textContent = 'Pause';
+        terminalToggle.setAttribute('aria-label', 'Pause code typing animation');
+        scheduleNext(180);
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        clearTimer();
+      } else if (isRunning && !isPaused) {
+        scheduleNext(300);
+      }
+    });
+
+    function syncTypingMotion() {
+      if (motionOk.matches) {
+        if (!isRunning) startTyping();
+      } else {
+        stopTyping();
+      }
+    }
+
+    motionOk.addEventListener('change', syncTypingMotion);
+    syncTypingMotion();
+  }
+
+  // 7. Native modal lightbox for image certificates (with closedby fallback)
+  const certModal = document.getElementById('cert-modal');
+  const certModalImg = document.getElementById('cert-modal-img');
+  const certModalTitle = document.getElementById('cert-modal-title');
+  const certModalMeta = document.getElementById('cert-modal-meta');
+  const certModalOpen = document.getElementById('cert-modal-open');
+
+  if (certModal && certModalImg && certModalTitle && certModalMeta && certModalOpen) {
+    document.querySelectorAll('[data-cert-modal]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const src = trigger.getAttribute('data-cert-src') || '';
+        const title = trigger.getAttribute('data-cert-title') || 'Certificate Preview';
+        const org = trigger.getAttribute('data-cert-org') || '';
+        const date = trigger.getAttribute('data-cert-date') || '';
+
+        certModalTitle.textContent = title;
+        certModalMeta.textContent = [org, date].filter(Boolean).join(' · ');
+        certModalImg.src = src;
+        certModalImg.alt = `${title}${org ? ` — ${org}` : ''}`;
+        certModalOpen.href = src;
+
+        certModal.showModal();
+      });
+    });
+
+    certModal.addEventListener('close', () => {
+      certModal.returnValue = '';
+    });
+
+    // Fallback light-dismiss for browsers without native <dialog closedby="any">
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutside = (event) => {
+        const r = certModal.getBoundingClientRect();
+        return event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      certModal.addEventListener('pointerdown', (event) => {
+        pressedOutside = isOutside(event);
+      });
+      certModal.addEventListener('pointerup', (event) => {
+        if (pressedOutside && isOutside(event)) {
+          certModal.close();
+        }
+      });
+    }
   }
 })();
